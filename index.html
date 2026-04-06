@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>하네스 엔지니어링 — CESCO 방역기사 재원</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-primary);
+      color: var(--color-text-main);
+      background: var(--color-bg);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── CSS Variables ─── */
+    :root {
+      --color-primary:        #1A4B8C;
+      --color-primary-light:  #2E86DE;
+      --color-accent:         #00C2D1;
+      --color-bg:             #F4F8FF;
+      --color-surface:        #FFFFFF;
+      --color-dark:           #1C2B40;
+      --color-border:         #D6E4F7;
+      --color-text-main:      #1C2B40;
+      --color-text-sub:       #6B7C93;
+      --color-text-inverse:   #FFFFFF;
+      --gradient-hero:        linear-gradient(135deg, #1A4B8C 0%, #2E86DE 100%);
+      --font-primary:         'Noto Sans KR', sans-serif;
+      --font-numeric:         'Inter', sans-serif;
+      --radius-sm:            8px;
+      --radius-md:            16px;
+      --radius-lg:            24px;
+      --radius-full:          9999px;
+      --shadow-card:          0 4px 20px rgba(26, 75, 140, 0.08);
+      --shadow-hover:         0 12px 32px rgba(26, 75, 140, 0.15);
+      --container-max:        1200px;
+    }
+
+    /* ─── Utility ─── */
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-numeric);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-primary-light);
+      background: rgba(46, 134, 222, 0.1);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 900;
+      color: var(--color-dark);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 16px;
+      color: var(--color-text-sub);
+      max-width: 600px;
+    }
+
+    /* ─── Fade-in animation ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up.delay-1 { transition-delay: 0.1s; }
+    .fade-up.delay-2 { transition-delay: 0.2s; }
+    .fade-up.delay-3 { transition-delay: 0.3s; }
+    .fade-up.delay-4 { transition-delay: 0.4s; }
+    .fade-up.delay-5 { transition-delay: 0.5s; }
+
+    /* ══════════════════════════════════════
+       HEADER
+    ══════════════════════════════════════ */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.3s ease;
+    }
+    #header.scrolled {
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 2px 24px rgba(26, 75, 140, 0.10);
+      padding: 14px 0;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: var(--gradient-hero);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .logo-name {
+      font-weight: 900;
+      font-size: 16px;
+      color: var(--color-surface);
+      transition: color 0.4s;
+    }
+    #header.scrolled .logo-name { color: var(--color-dark); }
+    .logo-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      transition: color 0.4s;
+    }
+    #header.scrolled .logo-sub { color: var(--color-text-sub); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 2px;
+      background: var(--color-accent);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a:hover { color: var(--color-accent); }
+    #header.scrolled .nav-links a { color: var(--color-text-sub); }
+    #header.scrolled .nav-links a:hover { color: var(--color-primary); }
+
+    .nav-cta {
+      background: var(--color-accent);
+      color: var(--color-dark) !important;
+      padding: 8px 20px;
+      border-radius: var(--radius-full);
+      font-weight: 700 !important;
+      font-size: 13px !important;
+      transition: background 0.3s, transform 0.2s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: #00a8b5 !important; transform: translateY(-1px); }
+
+    /* Mobile Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none; border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: background 0.4s, transform 0.3s, opacity 0.3s;
+    }
+    #header.scrolled .hamburger span { background: var(--color-dark); }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(26, 75, 140, 0.97);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .mobile-menu.open {
+      display: flex;
+      opacity: 1;
+      pointer-events: all;
+    }
+    .mobile-menu a {
+      color: #fff;
+      font-size: 24px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--color-accent); }
+
+    /* ══════════════════════════════════════
+       HERO
+    ══════════════════════════════════════ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      background: var(--gradient-hero);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 120px 0 80px;
+    }
+
+    /* Particle Canvas */
+    #particle-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+
+    /* Geometric decorations */
+    .hero-deco {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+    .hero-deco-1 {
+      width: 600px; height: 600px;
+      background: #fff;
+      top: -200px; right: -150px;
+    }
+    .hero-deco-2 {
+      width: 300px; height: 300px;
+      background: var(--color-accent);
+      bottom: -100px; left: -80px;
+      opacity: 0.12;
+    }
+    .hero-deco-3 {
+      width: 180px; height: 180px;
+      background: #fff;
+      bottom: 100px; right: 200px;
+      opacity: 0.06;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-full);
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.95);
+      margin-bottom: 28px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-badge-dot {
+      width: 8px; height: 8px;
+      background: var(--color-accent);
+      border-radius: 50%;
+      animation: pulse-dot 2s ease infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.7; }
+    }
+
+    .hero-headline {
+      font-size: clamp(36px, 6vw, 68px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+    .hero-headline em {
+      font-style: normal;
+      color: var(--color-accent);
+    }
+    .hero-subtitle {
+      font-size: clamp(15px, 2vw, 18px);
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .hero-desc {
+      font-size: clamp(14px, 1.5vw, 16px);
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 48px;
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-accent);
+      color: var(--color-dark);
+      font-family: var(--font-primary);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: var(--radius-full);
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.25s, box-shadow 0.3s;
+      box-shadow: 0 6px 24px rgba(0, 194, 209, 0.35);
+    }
+    .btn-primary:hover {
+      background: #00a8b5;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(0, 194, 209, 0.45);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: #fff;
+      font-family: var(--font-primary);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 15px 32px;
+      border-radius: var(--radius-full);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.3s, background 0.3s, transform 0.25s;
+    }
+    .btn-outline:hover {
+      border-color: rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 60px; right: 0;
+      z-index: 2;
+      display: flex;
+      gap: 20px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 20px 28px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      min-width: 120px;
+    }
+    .stat-num {
+      font-family: var(--font-numeric);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--color-accent);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.75);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.5);
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      animation: bounce 2s ease infinite;
+    }
+    .scroll-arrow {
+      width: 28px; height: 28px;
+      border-right: 2px solid rgba(255,255,255,0.4);
+      border-bottom: 2px solid rgba(255,255,255,0.4);
+      transform: rotate(45deg);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ══════════════════════════════════════
+       ABOUT
+    ══════════════════════════════════════ */
+    #about {
+      background: var(--color-surface);
+      padding: 100px 0;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-img-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--gradient-hero);
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      color: rgba(255,255,255,0.9);
+    }
+    .about-img-icon {
+      font-size: 72px;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+    }
+    .about-img-text {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-hover);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .about-badge-icon { font-size: 28px; }
+    .about-badge-text { font-size: 13px; font-weight: 700; color: var(--color-dark); line-height: 1.4; }
+    .about-badge-text span { color: var(--color-text-sub); font-weight: 400; font-size: 11px; display: block; }
+
+    .about-content .section-desc {
+      max-width: 100%;
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--color-text-sub);
+      margin-top: 12px;
+      margin-bottom: 36px;
+    }
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-primary);
+      background: var(--color-bg);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .tag:hover {
+      border-color: var(--color-primary-light);
+      background: rgba(46, 134, 222, 0.06);
+    }
+
+    /* ══════════════════════════════════════
+       STRENGTHS
+    ══════════════════════════════════════ */
+    #strengths {
+      background: var(--color-bg);
+      padding: 100px 0;
+    }
+    .strengths-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .strengths-header .section-desc {
+      margin: 0 auto;
+    }
+    .strengths-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .strength-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .strength-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--gradient-hero);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .strength-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+    .strength-card:hover::before {
+      transform: scaleX(1);
+    }
+    .card-icon-wrap {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, rgba(46,134,222,0.12), rgba(0,194,209,0.12));
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    .card-num {
+      font-family: var(--font-numeric);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--color-primary-light);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .card-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--color-dark);
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+    .card-desc {
+      font-size: 14px;
+      color: var(--color-text-sub);
+      line-height: 1.75;
+    }
+
+    /* ══════════════════════════════════════
+       SERVICES
+    ══════════════════════════════════════ */
+    #services {
+      background: var(--color-surface);
+      padding: 100px 0;
+    }
+    .services-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .services-intro .section-desc {
+      margin-bottom: 32px;
+    }
+    .services-highlight {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+    .highlight-dot {
+      width: 8px; height: 8px;
+      background: var(--color-accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .service-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateX(6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--color-primary-light);
+      background: var(--color-surface);
+    }
+    .service-icon-wrap {
+      width: 56px; height: 56px;
+      background: var(--gradient-hero);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .service-info {}
+    .service-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--color-dark);
+      margin-bottom: 8px;
+    }
+    .service-desc {
+      font-size: 14px;
+      color: var(--color-text-sub);
+      line-height: 1.7;
+    }
+    .service-arrow {
+      margin-left: auto;
+      color: var(--color-primary-light);
+      font-size: 18px;
+      align-self: center;
+      flex-shrink: 0;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .service-card:hover .service-arrow {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+
+    /* ══════════════════════════════════════
+       CONTACT
+    ══════════════════════════════════════ */
+    #contact {
+      background: var(--color-dark);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(46, 134, 222, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #contact::after {
+      content: '';
+      position: absolute;
+      bottom: -150px; left: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0, 194, 209, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .contact-inner .section-label {
+      background: rgba(0, 194, 209, 0.15);
+      color: var(--color-accent);
+    }
+    .contact-inner .section-title {
+      color: var(--color-text-inverse);
+    }
+    .contact-inner .section-desc {
+      color: rgba(255,255,255,0.65);
+      margin: 0 auto 48px;
+    }
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .btn-contact-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--color-accent);
+      color: var(--color-dark);
+      font-family: var(--font-primary);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 18px 40px;
+      border-radius: var(--radius-full);
+      text-decoration: none;
+      transition: background 0.3s, transform 0.25s, box-shadow 0.3s;
+      box-shadow: 0 8px 28px rgba(0, 194, 209, 0.3);
+    }
+    .btn-contact-primary:hover {
+      background: #00a8b5;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(0, 194, 209, 0.45);
+    }
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.55);
+      font-size: 14px;
+      text-decoration: none;
+      transition: color 0.3s;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      padding-bottom: 2px;
+    }
+    .contact-email:hover { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+
+    .contact-features {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .contact-feature {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+    }
+    .contact-feature-icon { font-size: 24px; }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    #footer {
+      background: #111c2b;
+      padding: 32px 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .footer-logo-icon {
+      width: 32px; height: 32px;
+      background: var(--gradient-hero);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .footer-logo-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+    }
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--color-accent); }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .about-grid { gap: 48px; }
+      .services-layout { gap: 48px; }
+      .hero-stats { gap: 12px; }
+    }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-visual { order: -1; }
+      .about-badge { bottom: -16px; right: 8px; }
+      .services-layout { grid-template-columns: 1fr; gap: 48px; }
+      .strengths-grid { grid-template-columns: 1fr 1fr; }
+      .hero-stats { position: static; margin-top: 48px; flex-wrap: wrap; }
+    }
+
+    @media (max-width: 640px) {
+      #hero { padding: 100px 0 60px; min-height: auto; }
+      .hero-headline { font-size: 36px; }
+      .strengths-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 12px; }
+      .stat-card { min-width: calc(50% - 6px); flex: 1; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .contact-features { gap: 28px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+      .section-title { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ MOBILE MENU ══ -->
+  <nav class="mobile-menu" id="mobile-menu">
+    <a href="#about" onclick="closeMobile()">소개</a>
+    <a href="#strengths" onclick="closeMobile()">강점</a>
+    <a href="#services" onclick="closeMobile()">서비스</a>
+    <a href="#contact" onclick="closeMobile()">문의하기</a>
+  </nav>
+
+  <!-- ══ HEADER ══ -->
+  <header id="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#hero" class="logo">
+          <div class="logo-icon">🛡️</div>
+          <div class="logo-text">
+            <span class="logo-name">하네스 엔지니어링</span>
+            <span class="logo-sub">CESCO 방역기사 재원</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#about">소개</a></li>
+          <li><a href="#strengths">강점</a></li>
+          <li><a href="#services">서비스</a></li>
+          <li><a href="#contact" class="nav-cta">문의하기</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="메뉴 열기" onclick="toggleMobile()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <!-- ══ HERO ══ -->
+  <section id="hero">
+    <canvas id="particle-canvas"></canvas>
+    <div class="hero-deco hero-deco-1"></div>
+    <div class="hero-deco hero-deco-2"></div>
+    <div class="hero-deco hero-deco-3"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge fade-up">
+          <span class="hero-badge-dot"></span>
+          CESCO 공인 방역 전문가
+        </div>
+        <h1 class="hero-headline fade-up delay-1">
+          해충 없는 공간,<br><em>신뢰 있는 방역</em>
+        </h1>
+        <p class="hero-subtitle fade-up delay-2">CESCO 방역기사 재원</p>
+        <p class="hero-desc fade-up delay-2">
+          산업체부터 제약회사까지, 체계적인 방역 솔루션으로<br class="hide-mobile"> 깨끗한 환경을 만듭니다.
+        </p>
+        <div class="hero-actions fade-up delay-3">
+          <a href="#contact" class="btn-primary">✉️ 무료 상담 신청하기</a>
+          <a href="#about" class="btn-outline">서비스 알아보기 →</a>
+        </div>
+      </div>
+
+      <div class="hero-stats fade-up delay-4">
+        <div class="stat-card">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">산업 분야</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">고객 만족</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">24H</div>
+          <div class="stat-label">빠른 대응</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual fade-up">
+          <div class="about-img-wrap">
+            <div class="about-img-placeholder">
+              <div class="about-img-icon">🛡️</div>
+              <div class="about-img-text">방역 전문가</div>
+            </div>
+          </div>
+          <div class="about-badge">
+            <div class="about-badge-icon">✨</div>
+            <div class="about-badge-text">
+              CESCO 공인 기사
+              <span>산업·요식업·제약 전문</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content fade-up delay-2">
+          <span class="section-label">About</span>
+          <h2 class="section-title">전문 방역으로<br>믿음직한 파트너가 됩니다</h2>
+          <p class="section-desc">
+            안녕하세요, CESCO 방역기사 재원입니다. 산업체, 요식업, 제약회사 등 다양한 현장에서 쌓은 방역 서비스 컨설팅 경험을 바탕으로, 각 환경에 최적화된 방역 솔루션을 제공하고 있습니다. 단순한 해충 제거를 넘어 현장 특성을 분석하고 선제적으로 대응하는 스마트 방역을 지향하며, 모든 작업은 고객의 안전과 위생 기준을 최우선으로 진행합니다. 빠른 현장 대응과 꼼꼼한 사후 관리로, 한 번 맡기면 믿고 맡길 수 있는 방역 파트너가 되겠습니다.
+          </p>
+          <div class="about-tags">
+            <span class="tag">🏭 산업체 방역</span>
+            <span class="tag">🍽️ 요식업 방역</span>
+            <span class="tag">💊 제약회사 방역</span>
+            <span class="tag">⚡ 긴급 출동</span>
+            <span class="tag">🔍 현장 분석</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ STRENGTHS ══ -->
+  <section id="strengths">
+    <div class="container">
+      <div class="strengths-header fade-up">
+        <span class="section-label">Strengths</span>
+        <h2 class="section-title">왜 저를 선택해야 할까요?</h2>
+        <p class="section-desc">경험과 전문성으로 차별화된 방역 서비스를 제공합니다.</p>
+      </div>
+      <div class="strengths-grid">
+        <div class="strength-card fade-up delay-1">
+          <div class="card-icon-wrap">⭐</div>
+          <div class="card-num">Strength 01</div>
+          <h3 class="card-title">다양한 산업 방역 경험</h3>
+          <p class="card-desc">산업체·요식업·제약회사 등 규모와 업종을 가리지 않는 폭넓은 현장 경험으로 환경별 맞춤 방역을 실현합니다.</p>
+        </div>
+        <div class="strength-card fade-up delay-2">
+          <div class="card-icon-wrap">⚡</div>
+          <div class="card-num">Strength 02</div>
+          <h3 class="card-title">빠른 현장 대응력</h3>
+          <p class="card-desc">긴급 방역 요청에도 신속하게 출동하여 피해 확산을 최소화하고 현장을 즉시 정상화합니다.</p>
+        </div>
+        <div class="strength-card fade-up delay-3">
+          <div class="card-icon-wrap">✨</div>
+          <div class="card-num">Strength 03</div>
+          <h3 class="card-title">고객 만족 중심 서비스</h3>
+          <p class="card-desc">작업 전 충분한 상담과 작업 후 철저한 피드백으로 고객이 체감하는 만족도를 최우선에 둡니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SERVICES ══ -->
+  <section id="services">
+    <div class="container">
+      <div class="services-layout">
+        <div class="services-intro fade-up">
+          <span class="section-label">Services</span>
+          <h2 class="section-title">전문 서비스<br>영역</h2>
+          <p class="section-desc">각 산업 환경에 특화된 전문 방역 서비스로 최적의 위생 환경을 조성합니다.</p>
+          <div class="services-highlight">
+            <div class="highlight-item"><span class="highlight-dot"></span> 업종별 맞춤 방역 프로그램</div>
+            <div class="highlight-item"><span class="highlight-dot"></span> 위생 법규 기준 준수</div>
+            <div class="highlight-item"><span class="highlight-dot"></span> 정기 방역 & 긴급 방역 모두 지원</div>
+            <div class="highlight-item"><span class="highlight-dot"></span> 사후 관리 및 피드백 제공</div>
+          </div>
+        </div>
+
+        <div class="service-cards">
+          <div class="service-card fade-up delay-1">
+            <div class="service-icon-wrap">🏭</div>
+            <div class="service-info">
+              <div class="service-name">산업체</div>
+              <div class="service-desc">공장·물류창고 등 대규모 산업 시설의 위생 기준에 맞춘 체계적인 정기 방역 서비스를 제공합니다.</div>
+            </div>
+            <span class="service-arrow">→</span>
+          </div>
+          <div class="service-card fade-up delay-2">
+            <div class="service-icon-wrap">🍽️</div>
+            <div class="service-info">
+              <div class="service-name">요식업</div>
+              <div class="service-desc">식품안전과 직결되는 주방·홀·창고 전 구역을 대상으로 위생 법규에 부합하는 전문 방역을 진행합니다.</div>
+            </div>
+            <span class="service-arrow">→</span>
+          </div>
+          <div class="service-card fade-up delay-3">
+            <div class="service-icon-wrap">💊</div>
+            <div class="service-info">
+              <div class="service-name">제약회사</div>
+              <div class="service-desc">엄격한 청정 환경이 요구되는 제약 시설에 특화된 정밀 방역으로 오염 리스크를 원천 차단합니다.</div>
+            </div>
+            <span class="service-arrow">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══ -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <span class="section-label fade-up">Contact</span>
+        <h2 class="section-title fade-up delay-1">지금 바로 문의하세요</h2>
+        <p class="section-desc fade-up delay-2">방역이 필요한 현장이라면 어디든,<br>빠르고 정확하게 찾아갑니다.</p>
+        <div class="contact-actions fade-up delay-3">
+          <a href="mailto:fhfhfl5@gmail.com" class="btn-contact-primary">✉️ 무료 상담 신청하기</a>
+        </div>
+        <a href="mailto:fhfhfl5@gmail.com" class="contact-email fade-up delay-4">
+          ✉️ fhfhfl5@gmail.com
+        </a>
+        <div class="contact-features fade-up delay-5" style="margin-top:48px;">
+          <div class="contact-feature">
+            <span class="contact-feature-icon">⚡</span>
+            <span>빠른 현장 출동</span>
+          </div>
+          <div class="contact-feature">
+            <span class="contact-feature-icon">🛡️</span>
+            <span>전문 방역 서비스</span>
+          </div>
+          <div class="contact-feature">
+            <span class="contact-feature-icon">✨</span>
+            <span>사후 관리 포함</span>
+          </div>
+          <div class="contact-feature">
+            <span class="contact-feature-icon">⭐</span>
+            <span>고객 만족 보장</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- ══ FOOTER ══ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#hero" class="footer-logo">
+          <div class="footer-logo-icon">🛡️</div>
+          <span class="footer-logo-name">하네스 엔지니어링</span>
+        </a>
+        <p class="footer-copy">© 2025 하네스 엔지니어링. CESCO 방역기사 재원.</p>
+        <div class="footer-links">
+          <a href="#about">소개</a>
+          <a href="#services">서비스</a>
+          <a href="mailto:fhfhfl5@gmail.com">이메일 문의</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ─── Header scroll ─── */
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    /* ─── Mobile menu ─── */
+    function toggleMobile() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('hamburger');
+      menu.classList.toggle('open');
+      btn.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    }
+    function closeMobile() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('hamburger');
+      menu.classList.remove('open');
+      btn.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ─── Intersection Observer (fade-up) ─── */
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    /* ─── Smooth scroll for nav links ─── */
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 80;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    /* ─── Particle canvas ─── */
+    (function() {
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let W, H, particles = [], animId;
+
+      function resize() {
+        W = canvas.width = canvas.offsetWidth;
+        H = canvas.height = canvas.offsetHeight;
+      }
+
+      function Particle() {
+        this.reset();
+      }
+      Particle.prototype.reset = function() {
+        this.x = Math.random() * W;
+        this.y = Math.random() * H;
+        this.r = Math.random() * 2.5 + 0.5;
+        this.alpha = Math.random() * 0.4 + 0.05;
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.speedY = (Math.random() - 0.5) * 0.4;
+      };
+      Particle.prototype.update = function() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < -10 || this.x > W + 10 || this.y < -10 || this.y > H + 10) {
+          this.reset();
+        }
+      };
+
+      function init() {
+        resize();
+        particles = [];
+        const count = Math.min(80, Math.floor(W * H / 12000));
+        for (let i = 0; i < count; i++) particles.push(new Particle());
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        particles.forEach(p => {
+          p.update();
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${p.alpha})`;
+          ctx.fill();
+        });
+        // connection lines
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(255,255,255,${(1 - dist/120) * 0.1})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        animId = requestAnimationFrame(draw);
+      }
+
+      init();
+      draw();
+
+      const ro = new ResizeObserver(() => { init(); });
+      ro.observe(canvas);
+      window.addEventListener('resize', init, { passive: true });
+    })();
+
+    /* ─── Hero section visible on load ─── */
+    document.querySelectorAll('#hero .fade-up').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 100);
+    });
+  </script>
+</body>
+</html>
